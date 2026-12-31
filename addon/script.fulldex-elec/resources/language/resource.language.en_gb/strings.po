@@ -1,0 +1,45 @@
+# FullDex for LibreELEC
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_GB\n"
+
+msgctxt "#32000"
+msgid "Picture"
+msgstr ""
+
+msgctxt "#32001"
+msgid "Screen mode while playing"
+msgstr ""
+
+msgctxt "#32002"
+msgid "1080p is right for most TVs. In 4K, FullDex draws four times as many pixels, which is more work for the Pi."
+msgstr ""
+
+msgctxt "#32003"
+msgid "1080p, 60 Hz"
+msgstr ""
+
+msgctxt "#32004"
+msgid "720p, 60 Hz"
+msgstr ""
+
+msgctxt "#32005"
+msgid "The mode Kodi uses"
+msgstr ""
+
+msgctxt "#32010"
+msgid "Starting. Kodi comes back when you quit FullDex."
+msgstr ""
+
+msgctxt "#32011"
+msgid "This add-on needs a 64-bit ARM system such as LibreELEC 12 on a Raspberry Pi 5. This is {machine}."
+msgstr ""
+
+msgctxt "#32012"
+msgid "FullDex could not be started: {error}"
+msgstr ""
+
+msgctxt "#32013"
+msgid "Your saves could not be backed up, so FullDex was not started: {error}"
+msgstr ""

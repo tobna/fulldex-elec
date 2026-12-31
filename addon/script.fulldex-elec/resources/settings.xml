@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings version="1">
+    <section id="script.fulldex-elec">
+        <category id="general" label="32000">
+            <group id="1">
+                <setting id="screen_mode" type="string" label="32001" help="32002">
+                    <level>0</level>
+                    <default>1920x1080@60</default>
+                    <constraints>
+                        <options>
+                            <option label="32003">1920x1080@60</option>
+                            <option label="32004">1280x720@60</option>
+                            <option label="32005">tv</option>
+                        </options>
+                    </constraints>
+                    <control type="spinner" format="string"/>
+                </setting>
+            </group>
+        </category>
+    </section>
+</settings>

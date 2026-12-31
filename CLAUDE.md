@@ -1,0 +1,37 @@
+# fulldex-elec
+
+Kodi add-on that runs Pokémon FullDex on a Raspberry Pi 5 with LibreELEC 12.
+
+## Layout
+
+- `addon/script.fulldex-elec/`: the add-on. `default.py` talks to Kodi, `resources/lib/launcher.py` has no Kodi imports.
+- `addon/.../resources/bin/`: shell scripts that systemd runs. `build.sh` adds the AppImage and the SDL2 library.
+- `sdl2/`: patch and container for our SDL2 build.
+- `tools/`: test tools for the Pi (framebuffer screenshot, SDL drawing test, virtual keyboard and pad).
+- `docs/LOG.md`: what was tried and found. Add to it while working.
+- `dist/`: the finished zip, not in git.
+- `handoff.md`: the state before this work, not in git. Its guesses about the black screen were wrong. See the log.
+
+Build: `./build.sh`. Test: `uvx pytest tests`. Lint: `uvx ruff check addon tests tools`.
+
+## The Pi
+
+- Its address, and which machine must never be touched, are in `CLAUDE.local.md`. That file is not in git. Without it, ask
+  before connecting to anything. Always use strict host key checking.
+- The Kodi setup must not be changed. Tests must not use the real saves in `/storage/.local/share/pokemon-ds-wide`.
+- `timeout` and `rsync` are missing there. The system partition is read-only.
+
+## What must stay as it is, and why
+
+- `SDL_RENDER_DRIVER=opengles2`: with SDL's default `opengl` the screen stays black on LibreELEC.
+- Our SDL2 through `SDL_DYNAMIC_API`: only it knows `SDL_KMSDRM_MODE`. Without it FullDex always draws in the
+  TV's mode, usually 4K.
+- `stop_kodi.sh` puts `/run/libreelec/crashes.dat` aside: Kodi crashes at the end of every shutdown, and five crashes
+  in 15 minutes make LibreELEC rename `/storage/.kodi` and reboot. **Never stop Kodi repeatedly without this script.**
+- `run_fulldex.sh` unpacks the AppImage and uses `exec`: systemd must watch FullDex itself, or Kodi starts too early.
+- `SSR_LIST_TAB=1` until `settings.cfg` has `launcher_tab2`: FullDex 1.9.3 cannot quit from its empty Home tab.
+- `TimeoutStopSec=45`: FullDex may still be uploading a save.
+- `<provides>` is `executable` only. As a game, Kodi opens its save-state dialog instead of starting the add-on.
+- Raise the version for every zip you install: Kodi fails on a changed zip with the same name.
+- Kodi drops the executable bit when it installs a zip. Scripts are started with `/bin/sh`.
+- FullDex 1.9.3's source is the tag `v1.9.3`. The `main` branch differed in important places.
