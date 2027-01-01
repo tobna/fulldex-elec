@@ -85,6 +85,8 @@ jobs:
           path: dist
       - run: |
           tools/release_notes.sh > notes.md
-          gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --title "FullDex for LibreELEC ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          # An existing release stays as it is when its tag is pushed again.
+          gh release view "$GITHUB_REF_NAME" > /dev/null ||
+            gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --title "FullDex for LibreELEC ${GITHUB_REF_NAME#v}" --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}
