@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.6
+
+- Can be installed from its own Kodi repository, `repository.fulldex-elec`. Kodi then installs new versions by itself.
+- Nothing else changed.
+
 ## 1.0.5
 
 First release, tested on a Raspberry Pi 5 with LibreELEC 12.2.1.
