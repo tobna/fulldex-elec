@@ -101,10 +101,63 @@ Afterwards LibreELEC's crash counter was unchanged and no failed units were left
 the uptime counter and the volume, which was changed by hand. The real saves and games were unchanged.
 A build from only the files in git gives the same zip contents.
 
+## 11. White screen in GBA hacks (12:28 to 13:15)
+
+Found on a laptop with FullDex 1.9.3 while importing saves from Kodi. 9 of 12 GBA games showed only a white screen, with
+and without a save.
+
+- **Cause:** FullDex looks for a widescreen patch that fits each game. Its patch for the Game Boy game Pokémon Gold
+  has no list of conditions (`embed_patches.py`: "no safety list"), so it "fits" every hack that no earlier patch
+  fits.
+- **Fix (1.0.4):** `gba_list.py` clears that choice in FullDex's lists before each start. For new games it first lets
+  FullDex list them invisibly. Those games then run without widescreen.
+- **Laptop:** with the lists repaired, all 9 games start, and so do Unbound and Saiph 2.
+- **Pi:** the repair worked on a test profile, in 1.7 seconds with new games and 0.06 seconds without.
+
+Kodi's save states were compared with its ordinary saves. The save inside each mGBA state was identical to the ordinary
+one, and most states were only seconds ahead. How to convert a state is in [SAVES.md](SAVES.md).
+
+## 12. Volt White 2 is slow (31 December, and 1 January 10:15 to 10:33)
+
+The Pi has no heatsink or fan. While playing in 720p it was at 84 to 85 °C and lowered its clock from 2.4 GHz to as
+little as 1.5 GHz. The processor draws the 3D world, because the graphics chip cannot (see section 7).
+
+Walking around is fine. Battles are the problem: FullDex draws their scene 60 times a second, and when a picture is
+late, the game itself slows down. Measured with a copy of the save, always from the same moment in a double battle,
+16.7 ms being the limit:
+
+| 3D resolution | Lower res when busy | Time per picture | Late pictures |
+| --- | --- | --- | --- |
+| 720p | off | 22.7 ms | 300 of 300 |
+| 540p | off | 17.4 to 17.8 ms | 167 of 600 |
+| 540p | on (went down to 432 lines) | 16.7 to 16.9 ms | 19 of 600 |
+| 384p | off | 16.7 ms | 6 of 600 |
+
+In a round of attacks at 540p, 100 of 1498 pictures were late with the setting off and 33 with it on.
+
+**Result: 540p with Lower res when busy.** Not worth it: hiding the party display (no difference), and limiting the
+processor to 1.8 GHz (battles in 720p about 17% slower, and only about 1 °C cooler). The add-on therefore leaves the
+clock alone.
+
+## 13. The add-on 1.0.4 and 1.0.5 on the Pi (1 January, 10:24 to 10:33)
+
+Installed through Kodi and started from Kodi, with the test profile as the home folder and the wrong patch put back on 9
+games.
+
+- All 9 were repaired, in both versions. Gaia (1.0.4) ran at 60 pictures a second and loaded the save that came from
+  Kodi. Sovereign of the Skies (1.0.5) started too.
+- **Found in 1.0.4:** after a start with new games, FullDex said it had closed unexpectedly. The hidden run that lists
+  new games had crashed while closing, after writing the list. This happened once and not in 26 repeats, so the cause
+  is not known. Possibly the update check is still running at that point. 1.0.5 removes the crash note of that run and
+  keeps an older, real one.
+- Kodi was back 3 seconds after **Quit**, and 5 seconds after a stop from outside. The crash counter, Kodi's settings,
+  the real saves and the games were unchanged.
+
+Right after a start, `guisettings.xml` has `default` as the screensaver for a few seconds. Kodi does that itself.
+
 ## Not tested
 
-- Cloud sync between two devices
-- A real controller, over Bluetooth or USB (a virtual Xbox controller worked in the menu)
-- Longer play, such as the 3D overworld of the DS games
+- Cloud sync between two devices. Uploading a save from the Pi to Google Drive worked
 - FullDex updating itself. It would replace the AppImage inside the add-on
 - Whether the sound is good. Only the running sound device was checked
+- Speed with a heatsink or fan

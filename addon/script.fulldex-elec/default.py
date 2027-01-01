@@ -52,7 +52,7 @@ def main() -> None:
         return
 
     try:
-        saves_folder = launcher.find_saves_folder(DATA_HOME / "pokemon-ds-wide")
+        saves_folder = launcher.find_folder(DATA_HOME / "pokemon-ds-wide", "saves")
         archive = launcher.back_up_saves(saves_folder, DATA_HOME / "fulldex-elec" / "save-backups", datetime.now())
     except (OSError, tarfile.TarError) as error:
         show_error(32013, error=str(error))

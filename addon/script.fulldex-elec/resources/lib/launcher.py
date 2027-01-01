@@ -48,21 +48,22 @@ def audio_environment(kodi_audio_device: str, hdmi_port: int) -> dict[str, str]:
     return {"SDL_AUDIODRIVER": "alsa", "AUDIODEV": f"default:CARD={card_name}"}
 
 
-def find_saves_folder(data_folder: Path) -> Path:
-    """Find FullDex's save folder, which the player can move in FullDex's settings.
+def find_folder(data_folder: Path, name: str) -> Path:
+    """Find one of FullDex's folders, which the player can move in FullDex's settings.
 
     Args:
         data_folder: FullDex's data folder, which contains ``settings.cfg``.
+        name: ``saves`` or ``roms``.
 
     Returns:
-        The folder with the ``.sav`` files. It may not exist yet.
+        The folder. It may not exist yet.
     """
     settings_file = data_folder / "settings.cfg"
     if settings_file.exists():
-        chosen = re.search(r"^saves_folder=(.+)$", settings_file.read_text(errors="replace"), re.MULTILINE)
+        chosen = re.search(rf"^{name}_folder=(.+)$", settings_file.read_text(errors="replace"), re.MULTILINE)
         if chosen and Path(chosen.group(1).strip()).is_dir():
             return Path(chosen.group(1).strip())
-    return data_folder / "saves"
+    return data_folder / name
 
 
 def first_tab_environment(data_folder: Path) -> dict[str, str]:

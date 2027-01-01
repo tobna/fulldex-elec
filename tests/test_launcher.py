@@ -77,12 +77,12 @@ def test_only_the_newest_backups_are_kept(tmp_path: Path) -> None:
 
 
 def test_moved_saves_folder_is_followed(tmp_path: Path) -> None:
-    assert launcher.find_saves_folder(tmp_path) == tmp_path / "saves"
+    assert launcher.find_folder(tmp_path, "saves") == tmp_path / "saves"
     moved = tmp_path / "elsewhere"
     (tmp_path / "settings.cfg").write_text(f"view=merged\nsaves_folder={moved}\n")
-    assert launcher.find_saves_folder(tmp_path) == tmp_path / "saves"
+    assert launcher.find_folder(tmp_path, "saves") == tmp_path / "saves"
     moved.mkdir()
-    assert launcher.find_saves_folder(tmp_path) == moved
+    assert launcher.find_folder(tmp_path, "saves") == moved
 
 
 def test_first_start_avoids_the_empty_home_tab(tmp_path: Path) -> None:

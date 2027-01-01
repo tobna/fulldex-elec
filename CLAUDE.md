@@ -4,7 +4,7 @@ Kodi add-on that runs Pokémon FullDex on a Raspberry Pi 5 with LibreELEC 12.
 
 ## Layout
 
-- `addon/script.fulldex-elec/`: the add-on. `default.py` talks to Kodi, `resources/lib/launcher.py` has no Kodi imports.
+- `addon/script.fulldex-elec/`: the add-on. `default.py` talks to Kodi, `resources/lib/` has no Kodi imports.
 - `addon/.../resources/bin/`: shell scripts that systemd runs. `build.sh` adds the AppImage and the SDL2 library.
 - `sdl2/`: patch and container for our SDL2 build.
 - `tools/`: test tools for the Pi (framebuffer screenshot, SDL drawing test, virtual keyboard and pad).
@@ -34,4 +34,11 @@ Build: `./build.sh`. Test: `uvx pytest tests`. Lint: `uvx ruff check addon tests
 - `<provides>` is `executable` only. As a game, Kodi opens its save-state dialog instead of starting the add-on.
 - Raise the version for every zip you install: Kodi fails on a changed zip with the same name.
 - Kodi drops the executable bit when it installs a zip. Scripts are started with `/bin/sh`.
+- `resources/lib/gba_list.py`, run before each start: FullDex 1.9.3 puts its Game Boy patch `gold` on most GBA hacks,
+  which then show a white screen. The choice is field 8 in `saves/gba-rom-list*.txt`. Games start with what
+  `gba-rom-list.txt` says, so that file must be right too. Its hidden FullDex run sometimes crashes while closing, so
+  it removes the crash note.
+- No limit on the processor clock: it made battles slower and the Pi hardly cooler. What helps is in
+  `docs/INSTALL.md`.
+- To measure speed, start FullDex with `SSR_PERF=1` from a saved moment in a battle. Walking around is much lighter.
 - FullDex 1.9.3's source is the tag `v1.9.3`. The `main` branch differed in important places.

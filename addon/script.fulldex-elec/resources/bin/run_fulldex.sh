@@ -9,4 +9,9 @@ chmod +x "$appimage"    # Kodi does not keep the executable bit when it installs
 
 # FullDex takes these from the AppImage's own start: where to update itself, and its data folder.
 export APPIMAGE="$appimage" APPIMAGE_EXTRACT_AND_RUN=1
+
+# Without this, many GBA hacks show a white screen. FullDex starts even if it fails.
+addon=$(cd "$(dirname "$0")/../.." && pwd)
+PYTHONPATH=$addon python3 -m resources.lib.gba_list ./squashfs-root/usr/bin/pokemon-ds-wide
+
 exec ./squashfs-root/usr/bin/pokemon-ds-wide

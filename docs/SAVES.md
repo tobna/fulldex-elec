@@ -52,3 +52,22 @@ tar xzf "$(ls | tail -1)" -C /storage/.local/share/pokemon-ds-wide/saves NAME.sa
 ```
 
 If you use cloud saves, FullDex sees the restored save as a change on this device and uploads it at the next start.
+
+## Bringing saves over from Kodi
+
+Kodi keeps two kinds of saves for its own GBA emulator:
+
+- **Ordinary saves** end in `.gba.sav`. Copy them into FullDex's `saves` folder under the name FullDex uses: the game's
+  file name in lower case, with a `-` for everything that is not a letter or digit. `Pokemon_Gaia_v3.2.gba.sav` becomes
+  `pokemon-gaia-v3-2.sav`. Quit FullDex first, and do not replace a save you still need.
+- **Save states** are in a folder per game and are named after a date. You only need them if you did not save in the
+  game before you quit.
+
+A save state made with the mGBA emulator can be turned into an ordinary save. This worked with Pokémon Gaia:
+
+1. Take the mGBA state out of Kodi's file. It starts 16 bytes before the game's title (`POKEMON FIRE`, for example), and
+   the 4 bytes before it hold its length.
+2. Store it as `NAME.ss` in FullDex's `states` folder, with the same name as the save.
+3. Start the game, press **F8** to load the state, and save in the game.
+
+States from VBA-M, the other emulator found in our files, do not work this way.

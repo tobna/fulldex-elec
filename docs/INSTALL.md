@@ -60,9 +60,21 @@ The add-on's settings offer other screen modes. 1080p is the default. 720p and 4
 | **Quit** only closes the question | FullDex 1.9.3 cannot quit from an empty Home tab. Switch to the **All** tab (**E**, or **RB** on a controller) and quit there. |
 | It is too loud | Kodi's volume does not apply to FullDex. Lower **Volume** in FullDex's settings. |
 | A game says "Not Playable" | FullDex only plays the main Pokémon games and ROM hacks of them, so not Mystery Dungeon, for example. |
+| A GBA game stays white | Update the add-on to 1.0.5 or newer and start FullDex again. |
 | No sound | FullDex uses the output chosen in Kodi under **Settings > System > Audio**. Check that Kodi itself has sound. |
 | The controller does nothing | Connect it by USB cable to rule out Bluetooth. |
-| It is too slow | Choose 720p in the add-on's settings, and lower **3D resolution** in FullDex's settings. |
+| It is too slow | See [If a game is slow](#if-a-game-is-slow). |
+
+## If a game is slow
+
+DS games such as Volt White 2 are heaviest in battles. In FullDex's graphics settings:
+
+1. Set **3D Resolution** to **540P**.
+2. Turn on **Lower Res When Busy**.
+3. If that is not enough, choose **384P**. Sprites and text stay as sharp as before.
+
+Without a heatsink or fan, the Pi gets too hot in these games and slows itself down. The official Active Cooler for the
+Raspberry Pi 5 is made for this.
 
 ## Removing it
 
