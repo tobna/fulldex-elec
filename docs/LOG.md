@@ -155,6 +155,14 @@ games.
 
 Right after a start, `guisettings.xml` has `default` as the screensaver for a few seconds. Kodi does that itself.
 
+## 14. Pipeline and first release on GitHub (1 January, 10:34 to 10:55)
+
+- An empty 16 MB file with a GBA header also gets FullDex's wrong patch. So the repair can be tested with the real FullDex
+  and without a game.
+- That test first failed on GitHub's arm64 machine, because FullDex needs `libEGL.so.1`. LibreELEC has it. The pipeline
+  now installs it.
+- Release 1.0.5: the zip built by GitHub has the same contents as the one tested on the Pi, including the SDL2 library.
+
 ## Not tested
 
 - Cloud sync between two devices. Uploading a save from the Pi to Google Drive worked
