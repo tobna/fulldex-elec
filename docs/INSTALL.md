@@ -39,6 +39,10 @@ Kodi reports when it is installed. If you picked the repository zip, now install
 Kodi looks for new versions when it starts and then once a day, and installs them by itself. Without the repository,
 install a newer `script.fulldex-elec` zip the same way as the first, over the old one.
 
+If FullDex was installed from a zip before, Kodi does not update it from the repository on its own. Install the
+repository, then open **Add-ons > My add-ons > Program add-ons > FullDex**, choose **Update** and pick the newest version
+from **FullDex for LibreELEC**. From then on Kodi updates it by itself.
+
 ## 4. Copy your games
 
 ```sh

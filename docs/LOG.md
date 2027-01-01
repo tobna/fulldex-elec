@@ -168,6 +168,9 @@ Right after a start, `guisettings.xml` has `default` as the screensaver for a fe
   Nintendo's name. So the add-on has its own Kodi repository, `repository.fulldex-elec`. Each release puts its zips and
   an `addons.xml` on the branch `repo`, and Kodi reads them from `raw.githubusercontent.com`. GitHub Pages would need a
   setting in the repository, and release download links do not fit the paths Kodi expects.
+- Kodi 21 gives an add-on installed from a zip an empty origin and then only looks for its updates in the official
+  repositories (`CAddonRepos::DoAddonUpdateCheck`). An existing zip install must be installed once from the repository
+  with **Update**. After that its origin is the repository, and updates come by themselves.
 
 ## Not tested
 
