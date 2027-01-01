@@ -36,6 +36,10 @@ Build: `./build.sh`. Test: `uvx pytest tests`. Lint: `uvx ruff check addon tests
   before connecting to anything. Always use strict host key checking.
 - The Kodi setup must not be changed. Tests must not use the real saves in `/storage/.local/share/pokemon-ds-wide`.
 - `timeout` and `rsync` are missing there. The system partition is read-only.
+- Kodi's JSON-RPC answers on `127.0.0.1:9090` without a password, and `kodi-send -a BUILTIN` runs built-in commands.
+  `GUI.GetProperties` with `currentwindow` and `currentcontrol`, and `XBMC.GetInfoLabels` with `Control.GetLabel(9)` for
+  a dialog's text, are enough to operate Kodi's dialogs without screenshots. `sqlite3` is there to read
+  `Addons33.db`, for example an add-on's origin.
 
 ## What must stay as it is, and why
 
