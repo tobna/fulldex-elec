@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.fulldex-elec" name="FullDex for LibreELEC" version="1.0.0" provider-name="fulldex-elec">
+    <extension point="xbmc.addon.repository" name="FullDex for LibreELEC">
+        <dir>
+            <info compressed="false">https://raw.githubusercontent.com/tobna/fulldex-elec/repo/addons.xml</info>
+            <checksum>https://raw.githubusercontent.com/tobna/fulldex-elec/repo/addons.xml.md5</checksum>
+            <datadir zip="true">https://raw.githubusercontent.com/tobna/fulldex-elec/repo/</datadir>
+        </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Installs FullDex for LibreELEC and keeps it up to date</summary>
+        <description lang="en_GB">Kodi repository with the add-on FullDex, which plays Pokémon FullDex on a Raspberry Pi 5 with LibreELEC 12. Kodi installs new versions of it by itself.</description>
+        <platform>all</platform>
+        <license>GPL-3.0-or-later</license>
+        <source>https://github.com/tobna/fulldex-elec</source>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
+    </extension>
+</addon>

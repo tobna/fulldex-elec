@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.fulldex-elec" name="FullDex" version="1.0.6" provider-name="fulldex-elec">
+    <requires>
+        <import addon="xbmc.python" version="3.0.1"/>
+    </requires>
+    <extension point="xbmc.python.script" library="default.py">
+        <provides>executable</provides>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Play Pokémon FullDex on LibreELEC, then return to Kodi</summary>
+        <description lang="en_GB">Starts Pokémon FullDex 1.9.3 on a Raspberry Pi 5 with LibreELEC 12. Kodi closes while you play and comes back when you quit FullDex.[CR][CR]Put your own .nds and .gba files into /storage/.local/share/pokemon-ds-wide/roms. Saves are kept outside the add-on, so updating or removing it does not touch them.</description>
+        <disclaimer lang="en_GB">Contains no games. Not affiliated with Nintendo, The Pokémon Company or the FullDex project.</disclaimer>
+        <platform>linux</platform>
+        <license>GPL-3.0-or-later</license>
+        <source>https://github.com/mamesj/fulldex</source>
+        <assets>
+            <icon>resources/icon.png</icon>
+        </assets>
+    </extension>
+</addon>
