@@ -1,15 +1,29 @@
+<div align="center">
+
+<img src="addon/script.fulldex-elec/resources/icon.png" alt="" width="112">
+
 # FullDex for LibreELEC
 
-A Kodi add-on that starts [Pokémon FullDex](https://github.com/mamesj/fulldex) on a Raspberry Pi 5 with LibreELEC.
+**Play [Pokémon FullDex](https://github.com/mamesj/fulldex) on your TV, straight from Kodi.**<br>
 Kodi closes while you play and comes back when you quit.
+
+[![Latest release](https://img.shields.io/github/v/release/tobna/fulldex-elec?style=flat-square&label=release&color=c8201f)](https://github.com/tobna/fulldex-elec/releases/latest)
+[![Build](https://img.shields.io/github/actions/workflow/status/tobna/fulldex-elec/build.yml?branch=main&style=flat-square&label=build)](https://github.com/tobna/fulldex-elec/actions/workflows/build.yml)
+[![LibreELEC 12](https://img.shields.io/badge/LibreELEC-12-2b6cb0?style=flat-square&logo=kodi&logoColor=white)](https://libreelec.tv)
+[![Raspberry Pi 5](https://img.shields.io/badge/Raspberry%20Pi-5-a22846?style=flat-square&logo=raspberrypi&logoColor=white)](https://www.raspberrypi.com/products/raspberry-pi-5/)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-555?style=flat-square)](https://spdx.org/licenses/GPL-3.0-or-later.html)
+
+[Install](#install) · [Playing](#playing) · [Your saves](#your-saves) · [If a game is slow](docs/INSTALL.md#if-a-game-is-slow)
+
+</div>
 
 You need LibreELEC 12 on a Raspberry Pi 5, a keyboard or controller, and your own `.nds` and `.gba` files.
 The add-on contains no games.
 
 ## Install
 
-1. Download `script.fulldex-elec-VERSION.zip` from the [latest release](https://github.com/tobna/fulldex-elec/releases/latest) and copy it to a USB stick or
-   to the Pi's `downloads` folder.
+1. Download `script.fulldex-elec-VERSION.zip` from the [latest release](https://github.com/tobna/fulldex-elec/releases/latest)
+   and copy it to a USB stick or to the Pi's `downloads` folder.
 2. In Kodi, open **Add-ons > Install from zip file** and pick the zip.
 3. Copy your games to `/storage/.local/share/pokemon-ds-wide/roms` on the Pi.
 4. Start **FullDex** from **Add-ons > Program add-ons**.
