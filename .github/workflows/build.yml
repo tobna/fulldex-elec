@@ -63,6 +63,8 @@ jobs:
         with:
           name: addon
           path: dist
+      - name: FullDex needs libEGL, which LibreELEC has
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libegl1
       - run: unzip -q dist/*.zip -d installed
       - run: uvx --python 3.11 pytest tests/test_with_fulldex.py
         env:
