@@ -20,7 +20,7 @@ echo "$checksum  build/$appimage" | sha256sum -c -
 [ -f build/LICENSE-FullDex.txt ] || curl -sSfL -o build/LICENSE-FullDex.txt "https://raw.githubusercontent.com/mamesj/fulldex/$release/LICENSE"
 
 rm -rf "build/$id"
-cp -r "addon/$id" build/
+cp -R "addon/$id" build/
 find "build/$id" -name __pycache__ -prune -exec rm -r {} +
 cp build/libSDL2-2.0.so.0 build/LICENSE-SDL2.txt build/LICENSE-FullDex.txt "build/$appimage" sdl2/kmsdrm-mode.patch "build/$id/resources/bin/"
 rm -f "dist/$id-$version.zip"

@@ -1,0 +1,88 @@
+# Checks every push and builds the add-on. A tag such as v1.0.5 also publishes it as a release.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Lint and tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uvx ruff check addon tests tools
+      - run: uvx ruff format --check addon tests tools
+      - run: shellcheck build.sh sdl2/*.sh tools/*.sh addon/script.fulldex-elec/resources/bin/*.sh
+      - name: Tests with the Python version of Kodi on LibreELEC 12
+        run: uvx --python 3.11 pytest tests
+      - name: Kodi's own add-on check
+        run: |
+          find addon -name __pycache__ -prune -exec rm -r {} +
+          uvx --python 3.11 kodi-addon-checker --branch omega addon/script.fulldex-elec
+      - name: The tag must match the version and have a changelog entry
+        if: github.ref_type == 'tag'
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(tools/release_notes.sh --version)"
+          tools/release_notes.sh
+
+  build:
+    name: Build the zip
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Reuse SDL2 until its patch or build script changes
+        uses: actions/cache@v6
+        with:
+          path: |
+            build/libSDL2-2.0.so.0
+            build/LICENSE-SDL2.txt
+          key: sdl2-${{ hashFiles('sdl2/**') }}
+      - run: ./build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: addon
+          path: dist/*.zip
+          if-no-files-found: error
+
+  start:
+    name: Start FullDex on arm64
+    needs: build
+    runs-on: ubuntu-24.04-arm    # the Pi's processor type
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - uses: actions/download-artifact@v8
+        with:
+          name: addon
+          path: dist
+      - run: unzip -q dist/*.zip -d installed
+      - run: uvx --python 3.11 pytest tests/test_with_fulldex.py
+        env:
+          FULLDEX_ADDON: ${{ github.workspace }}/installed/script.fulldex-elec
+
+  release:
+    name: Publish the release
+    if: github.ref_type == 'tag'
+    needs: [check, build, start]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: addon
+          path: dist
+      - run: |
+          tools/release_notes.sh > notes.md
+          gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --title "FullDex for LibreELEC ${GITHUB_REF_NAME#v}" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

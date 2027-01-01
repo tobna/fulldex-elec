@@ -14,6 +14,17 @@ Kodi add-on that runs Pokémon FullDex on a Raspberry Pi 5 with LibreELEC 12.
 
 Build: `./build.sh`. Test: `uvx pytest tests`. Lint: `uvx ruff check addon tests tools`.
 
+## GitHub
+
+- `.github/workflows/build.yml` runs on every push to `main`: lint, tests with Kodi's Python 3.11, the build, and
+  `tests/test_with_fulldex.py`, which starts the real FullDex from the zip on an arm64 machine. That test uses an empty
+  file as a GBA game. Never add real games.
+- Screen, sound, controllers and Kodi itself can only be tested on the Pi. Do that before a release.
+- To release: raise the version in `addon.xml`, add the same version to `CHANGELOG.md`, push, then
+  `git tag v1.0.6 && git push origin v1.0.6`. The workflow builds the zip and publishes it. It stops if tag, version and
+  changelog do not match.
+- The repository is public. Keep personal data out of it.
+
 ## The Pi
 
 - Its address, and which machine must never be touched, are in `CLAUDE.local.md`. That file is not in git. Without it, ask

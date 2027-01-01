@@ -8,19 +8,16 @@ In the commands below, replace `PI` with the Pi's address, for example `192.168.
 
 ## 1. Get the zip
 
-Build it on a Linux PC with `podman`, `curl` and `zip`:
+Download `script.fulldex-elec-VERSION.zip` from the [latest release](https://github.com/tobna/fulldex-elec/releases/latest). Do not unpack it. "Source code"
+on the same page is not the add-on.
 
-```sh
-./build.sh
-```
-
-The result is `dist/script.fulldex-elec-VERSION.zip`. The first build takes a few minutes, because it prepares a
-compiler and builds SDL2.
+You can also build it yourself, on a Linux PC with `podman`, `curl` and `zip`. Run `./build.sh`, and the zip is in
+`dist/`. The first build takes a few minutes, because it prepares a compiler and builds SDL2.
 
 ## 2. Copy it to the Pi
 
 ```sh
-scp dist/script.fulldex-elec-VERSION.zip root@PI:/storage/downloads/
+scp script.fulldex-elec-VERSION.zip root@PI:/storage/downloads/
 ```
 
 A USB stick works too.
