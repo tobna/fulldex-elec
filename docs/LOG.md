@@ -169,8 +169,14 @@ Right after a start, `guisettings.xml` has `default` as the screensaver for a fe
   an `addons.xml` on the branch `repo`, and Kodi reads them from `raw.githubusercontent.com`. GitHub Pages would need a
   setting in the repository, and release download links do not fit the paths Kodi expects.
 - Kodi 21 gives an add-on installed from a zip an empty origin and then only looks for its updates in the official
-  repositories (`CAddonRepos::DoAddonUpdateCheck`). An existing zip install must be installed once from the repository
-  with **Update**. After that its origin is the repository, and updates come by themselves.
+  repositories (`CAddonRepos::DoAddonUpdateCheck`). So an existing zip install must be installed once from the
+  repository. After that its origin is the repository, and updates come by themselves.
+- On the Pi (1 January, 16:37 to 16:41), through Kodi's own dialogs: **Install from zip file** installed the repository.
+  Kodi read its list only when it was opened under **Install from repository**. Before that, FullDex's info dialog
+  offered no other version. There, **Install** warned that the manually installed 1.0.5 would be uninstalled and
+  replaced. After **Yes**, 1.0.6 was installed with the repository as its origin. Kodi asks whether to remove the
+  add-on's data only if it has any. The uninstall also removed `script.module.xbmcswift2`, a module no installed add-on
+  needed. Kodi does that on every uninstall.
 
 ## Not tested
 
