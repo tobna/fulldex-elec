@@ -23,7 +23,7 @@ Build: `./build.sh`. Test: `uvx pytest tests`. Lint: `uvx ruff check addon tests
 - To release: raise the version in `addon.xml`, add the same version to `CHANGELOG.md`, push, then
   `git tag v1.0.6 && git push origin v1.0.6`. The workflow builds the zip and publishes it. It stops if tag, version and
   changelog do not match.
-- The repository is public. Keep personal data out of it.
+- The repository is public. Keep personal data out of it, such as addresses, machine names and host keys.
 
 ## The Pi
 
