@@ -162,6 +162,8 @@ Right after a start, `guisettings.xml` has `default` as the screensaver for a fe
 - That test first failed on GitHub's arm64 machine, because FullDex needs `libEGL.so.1`. LibreELEC has it. The pipeline
   now installs it.
 - Release 1.0.5: the zip built by GitHub has the same contents as the one tested on the Pi, including the SDL2 library.
+- Kodi's add-on check failed once, on a commit that did not touch the add-on. It downloads the add-on list of every Kodi
+  version from `mirrors.kodi.tv`, which answers 429 to quick repeated downloads. The step now tries three times.
 
 ## Not tested
 

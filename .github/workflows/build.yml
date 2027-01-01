@@ -26,7 +26,12 @@ jobs:
       - name: Kodi's own add-on check
         run: |
           find addon -name __pycache__ -prune -exec rm -r {} +
-          uvx --python 3.11 kodi-addon-checker --branch omega addon/script.fulldex-elec
+          # The checker downloads from mirrors.kodi.tv, which sometimes answers 429, and then fails.
+          for pause in 60 120 0; do
+            uvx --python 3.11 kodi-addon-checker --branch omega addon/script.fulldex-elec && exit 0
+            sleep "$pause"
+          done
+          exit 1
       - name: The tag must match the version and have a changelog entry
         if: github.ref_type == 'tag'
         run: |
