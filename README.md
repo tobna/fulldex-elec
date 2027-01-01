@@ -11,7 +11,7 @@ Kodi closes while you play and comes back when you quit.
 [![Build](https://img.shields.io/github/actions/workflow/status/tobna/fulldex-elec/build.yml?branch=main&style=flat-square&label=build)](https://github.com/tobna/fulldex-elec/actions/workflows/build.yml)
 [![LibreELEC 12](https://img.shields.io/badge/LibreELEC-12-2b6cb0?style=flat-square&logo=kodi&logoColor=white)](https://libreelec.tv)
 [![Raspberry Pi 5](https://img.shields.io/badge/Raspberry%20Pi-5-a22846?style=flat-square&logo=raspberrypi&logoColor=white)](https://www.raspberrypi.com/products/raspberry-pi-5/)
-[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-555?style=flat-square)](https://spdx.org/licenses/GPL-3.0-or-later.html)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-555?style=flat-square)](LICENSE)
 
 [Install](#install) · [Playing](#playing) · [Your saves](#your-saves) · [If a game is slow](docs/INSTALL.md#if-a-game-is-slow)
 
@@ -59,4 +59,5 @@ another device. [docs/SAVES.md](docs/SAVES.md) has the details.
 - [docs/LOG.md](docs/LOG.md): how this was made to work, step by step
 - [CLAUDE.md](CLAUDE.md): notes for working on the code
 
-The add-on is licensed under GPL-3.0-or-later, like FullDex. SDL2 has its own licence, included in the zip.
+The add-on is licensed under the [GPL](LICENSE), version 3 or later, like FullDex, which its icon comes from. SDL2 has its
+own licence, included in the zip.
