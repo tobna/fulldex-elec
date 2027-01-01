@@ -5,11 +5,13 @@ Kodi add-on that runs Pokémon FullDex on a Raspberry Pi 5 with LibreELEC 12.
 ## Layout
 
 - `addon/script.fulldex-elec/`: the add-on. `default.py` talks to Kodi, `resources/lib/` has no Kodi imports.
+- `addon/repository.fulldex-elec/`: the Kodi repository that installs and updates the add-on. It has its own version,
+  raise it when its `addon.xml` changes.
 - `addon/.../resources/bin/`: shell scripts that systemd runs. `build.sh` adds the AppImage and the SDL2 library.
 - `sdl2/`: patch and container for our SDL2 build.
 - `tools/`: test tools for the Pi (framebuffer screenshot, SDL drawing test, virtual keyboard and pad).
 - `docs/LOG.md`: what was tried and found. Add to it while working.
-- `dist/`: the finished zip, not in git.
+- `dist/`: the finished zips, not in git.
 - `handoff.md`: the state before this work, not in git. Its guesses about the black screen were wrong. See the log.
 
 Build: `./build.sh`. Test: `uvx pytest tests`. Lint: `uvx ruff check addon tests tools`.
@@ -23,6 +25,9 @@ Build: `./build.sh`. Test: `uvx pytest tests`. Lint: `uvx ruff check addon tests
 - To release: raise the version in `addon.xml`, add the same version to `CHANGELOG.md`, push, then
   `git tag v1.0.6 && git push origin v1.0.6`. The workflow builds the zip and publishes it. It stops if tag, version and
   changelog do not match.
+- A release also force-pushes the branch `repo`, which Kodi reads through `raw.githubusercontent.com`. It holds only the
+  latest release's zips and `addons.xml`, made by `tools/kodi_repo.sh`. Never commit to it by hand. Kodi installs every
+  release by itself, so test on the Pi before tagging.
 - The repository is public. Keep personal data out of it, such as addresses, machine names and host keys.
 
 ## The Pi

@@ -22,14 +22,16 @@ The add-on contains no games.
 
 ## Install
 
-1. Download `script.fulldex-elec-VERSION.zip` from the [latest release](https://github.com/tobna/fulldex-elec/releases/latest)
-   and copy it to a USB stick or to the Pi's `downloads` folder.
+1. Download `repository.fulldex-elec-VERSION.zip` from the
+   [latest release](https://github.com/tobna/fulldex-elec/releases/latest) and copy it to a USB stick or to the Pi's
+   `downloads` folder.
 2. In Kodi, open **Add-ons > Install from zip file** and pick the zip.
-3. Copy your games to `/storage/.local/share/pokemon-ds-wide/roms` on the Pi.
-4. Start **FullDex** from **Add-ons > Program add-ons**.
+3. Open **Install from repository > FullDex for LibreELEC > Program add-ons > FullDex** and choose **Install**.
+4. Copy your games to `/storage/.local/share/pokemon-ds-wide/roms` on the Pi.
+5. Start **FullDex** from **Add-ons > Program add-ons**.
 
-[docs/INSTALL.md](docs/INSTALL.md) explains each step and what to do if something goes wrong. To update, install the zip
-of a newer release over the old one. Your games and saves stay.
+Kodi installs new versions by itself. Your games and saves stay. [docs/INSTALL.md](docs/INSTALL.md) explains each step,
+how to install without the repository, and what to do if something goes wrong.
 
 ## Playing
 

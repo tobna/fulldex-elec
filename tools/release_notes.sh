@@ -17,7 +17,7 @@ sdl=$(sed -n 's/^commit=\([0-9a-f]*\).*/\1/p' sdl2/build_in_container.sh)
 cat <<END
 $changes
 
-**Install:** download \`script.fulldex-elec-$version.zip\` below and follow the [installation guide]($here/blob/v$version/docs/INSTALL.md).
+**Install:** download \`script.fulldex-elec-$version.zip\` below and follow the [installation guide]($here/blob/v$version/docs/INSTALL.md). If you install \`repository.fulldex-elec\` instead, Kodi keeps FullDex up to date by itself.
 
 The zip contains [FullDex $fulldex](https://github.com/mamesj/fulldex/tree/$fulldex), unmodified, and [SDL2](https://github.com/libsdl-org/SDL/tree/$sdl) with a [patch]($here/tree/v$version/sdl2). It contains no games.
 END

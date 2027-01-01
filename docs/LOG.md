@@ -164,6 +164,10 @@ Right after a start, `guisettings.xml` has `default` as the screensaver for a fe
 - Release 1.0.5: the zip built by GitHub has the same contents as the one tested on the Pi, including the SDL2 library.
 - Kodi's add-on check failed once, on a commit that did not touch the add-on. It downloads the add-on list of every Kodi
   version from `mirrors.kodi.tv`, which answers 429 to quick repeated downloads. The step now tries three times.
+- Kodi's official repository would most likely refuse the add-on: it bundles programs, stops Kodi, and carries
+  Nintendo's name. So the add-on has its own Kodi repository, `repository.fulldex-elec`. Each release puts its zips and
+  an `addons.xml` on the branch `repo`, and Kodi reads them from `raw.githubusercontent.com`. GitHub Pages would need a
+  setting in the repository, and release download links do not fit the paths Kodi expects.
 
 ## Not tested
 

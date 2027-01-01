@@ -1,4 +1,5 @@
-# Checks every push and builds the add-on. A tag such as v1.0.5 also publishes it as a release.
+# Checks every push and builds the add-on. A tag such as v1.0.5 also publishes it as a release, and the latest
+# release in the Kodi repository on the branch repo.
 name: Build
 
 on:
@@ -28,7 +29,7 @@ jobs:
           find addon -name __pycache__ -prune -exec rm -r {} +
           # The checker downloads from mirrors.kodi.tv, which sometimes answers 429, and then fails.
           for pause in 60 120 0; do
-            uvx --python 3.11 kodi-addon-checker --branch omega addon/script.fulldex-elec && exit 0
+            uvx --python 3.11 kodi-addon-checker --branch omega addon/script.fulldex-elec addon/repository.fulldex-elec && exit 0
             sleep "$pause"
           done
           exit 1
@@ -70,7 +71,7 @@ jobs:
           path: dist
       - name: FullDex needs libEGL, which LibreELEC has
         run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libegl1
-      - run: unzip -q dist/*.zip -d installed
+      - run: unzip -q dist/script.fulldex-elec-*.zip -d installed
       - run: uvx --python 3.11 pytest tests/test_with_fulldex.py
         env:
           FULLDEX_ADDON: ${{ github.workspace }}/installed/script.fulldex-elec
@@ -93,5 +94,17 @@ jobs:
           # An existing release stays as it is when its tag is pushed again.
           gh release view "$GITHUB_REF_NAME" > /dev/null ||
             gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --title "FullDex for LibreELEC ${GITHUB_REF_NAME#v}" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Put the latest release into the Kodi repository, the branch repo
+        run: |
+          gh release download --dir released --pattern '*.zip'
+          sh tools/kodi_repo.sh site released/*.zip
+          cd site
+          git init -q -b repo
+          git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Kodi repository with $(cd ../released && echo *.zip)"
+          # Only the latest zips are kept, so the branch does not grow with every release.
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" repo
         env:
           GH_TOKEN: ${{ github.token }}

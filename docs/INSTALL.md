@@ -8,8 +8,11 @@ In the commands below, replace `PI` with the Pi's address, for example `192.168.
 
 ## 1. Get the zip
 
-Download `script.fulldex-elec-VERSION.zip` from the [latest release](https://github.com/tobna/fulldex-elec/releases/latest). Do not unpack it. "Source code"
-on the same page is not the add-on.
+Download `repository.fulldex-elec-VERSION.zip` from the [latest release](https://github.com/tobna/fulldex-elec/releases/latest). Do not unpack it. "Source code"
+on the same page is not the add-on. With this Kodi repository, Kodi installs new versions of FullDex by itself.
+
+To install without the repository, download `script.fulldex-elec-VERSION.zip` instead. You then install each new
+version yourself.
 
 You can also build it yourself, on a Linux PC with `podman`, `curl` and `zip`. Run `./build.sh`, and the zip is in
 `dist/`. The first build takes a few minutes, because it prepares a compiler and builds SDL2.
@@ -28,7 +31,13 @@ A USB stick works too.
 2. If Kodi says that unknown sources are disabled, open **Settings** in that message and turn on **Unknown sources**.
 3. Go to **Home folder > downloads** and pick the zip. For a USB stick, pick the stick.
 
-Kodi reports when the add-on is installed. Install a newer version the same way, over the old one.
+Kodi reports when it is installed. If you picked the repository zip, now install FullDex from it:
+
+4. Open **Add-ons**, the box icon, **Install from repository > FullDex for LibreELEC > Program add-ons > FullDex**, and
+   choose **Install**.
+
+Kodi looks for new versions when it starts and then once a day, and installs them by itself. Without the repository,
+install a newer `script.fulldex-elec` zip the same way as the first, over the old one.
 
 ## 4. Copy your games
 
